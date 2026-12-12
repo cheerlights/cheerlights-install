@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set Up CheerLights</title>
+  <meta name="description" content="Set up a CheerLights light or app: ESP32 boards, the Galactic Unicorn, the Plasma Stick, WLED, Home Assistant, Stream Deck, Android, a terminal, an AI assistant, or a web page. One step each.">
+  <link rel="canonical" href="https://install.cheerlights.com/">
+  <meta property="og:title" content="Set Up CheerLights">
+  <meta property="og:description" content="Pick what you have and get the one step that sets it up.">
+  <meta property="og:url" content="https://install.cheerlights.com/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/cheerlights/cheerlights-pixel-font@v1.2.0/dist/fonts/CheerLightsPixel-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="field">
+    <header>
+      <a class="brand pixel" href="https://cheerlights.com/">CheerLights</a>
+      <a href="https://cheerlights.com/">cheerlights.com</a>
+    </header>
+    <div class="hero">
+      <h1 class="pixel">Set Up CheerLights</h1>
+      <p class="lead">Pick what you have. Each one gets the one step that sets it up, and a link to the full guide.</p>
+      <p class="now" id="now" aria-live="polite">Finding the color right now&hellip;</p>
+    </div>
+  </div>
+
+  <nav class="picker" aria-label="Devices">
+    <a href="#esp32"><img src="/images/esp32.jpg" alt="" width="480" height="480"><span>ESP32 boards</span></a>
+    <a href="#unicorn"><img src="/images/unicorn.jpg" alt="" width="480" height="480"><span>Galactic Unicorn</span></a>
+    <a href="#plasma"><img src="/images/plasma.jpg" alt="" width="480" height="480"><span>Plasma Stick</span></a>
+    <a href="#wled"><img src="/images/wled.jpg" alt="" width="480" height="480"><span>WLED</span></a>
+    <a href="#home-assistant"><img src="/images/home-assistant.jpg" alt="" width="480" height="480"><span>Home Assistant</span></a>
+    <a href="#stream-deck"><img src="/images/stream-deck.jpg" alt="" width="480" height="480"><span>Stream Deck</span></a>
+    <a href="#android"><img src="/images/android.jpg" alt="" width="480" height="480"><span>Android</span></a>
+    <a href="#terminal"><img src="/images/terminal.jpg" alt="" width="480" height="480"><span>Terminal</span></a>
+    <a href="#ai"><img src="/images/ai.jpg" alt="" width="480" height="480"><span>AI assistant</span></a>
+    <a href="#web"><img src="/images/web.jpg" alt="" width="480" height="480"><span>Web page</span></a>
+  </nav>
+
+  <main>
+    <section aria-labelledby="build">
+      <h2 id="build" class="pixel">Build a Light</h2>
+      <p class="intro">These boards follow the CheerLights color on their own, over Wi-Fi.</p>
+
+      <article class="device" id="esp32">
+        <div class="about">
+          <h3>ESP32 and ESP8266 boards</h3>
+          <p>The CheerLights firmware runs on 17 boards, from the Waveshare ESP32-S3-Matrix to M5Stack ATOMs, the LilyGO T-Display, and the Wemos D1 mini.</p>
+          <p class="need"><span>You need</span> A board with LEDs, a USB cable, and Chrome or Edge on a computer.</p>
+        </div>
+        <div class="do">
+          <p>Open the install page, plug the board in, and click Install firmware.</p>
+          <a class="button" href="https://cheerlights.github.io/cheerlights-firmware/">Open the install page</a>
+          <p class="guide"><a href="https://cheerlights.com/first-cheerlights-light/">New to this? Build your first light</a></p>
+        </div>
+      </article>
+
+      <article class="device" id="unicorn">
+        <div class="about">
+          <h3>Pimoroni Galactic Unicorn</h3>
+          <p>Sixteen animated scenes on a 53 by 11 LED grid, from fire to snow to a train carrying presents.</p>
+          <p class="need"><span>You need</span> The board on USB, and <a href="#uv">uv</a>.</p>
+        </div>
+        <div class="do">
+          <p>Run this in a terminal. It installs the program, asks for your Wi-Fi, and starts the lights.</p>
+          <div class="command"><code id="cmd-unicorn">uvx cheerlights-unicorn</code><button type="button" data-copy="cmd-unicorn">Copy</button></div>
+          <p class="guide"><a href="https://cheerlights.com/cheerlights-raspberry-pi-pico-w-micropython/">Read the guide</a>, or <a href="https://www.youtube.com/watch?v=y08YkPEK8hY">watch the three-minute video</a></p>
+        </div>
+      </article>
+
+      <article class="device" id="plasma">
+        <div class="about">
+          <h3>Pimoroni Plasma Stick</h3>
+          <p>A Plasma Stick 2040 W or Plasma 2350 W turns a string of LEDs the CheerLights color.</p>
+          <p class="need"><span>You need</span> The board on USB, and <a href="#uv">uv</a>.</p>
+        </div>
+        <div class="do">
+          <p>Run this in a terminal. It installs the program, asks for your Wi-Fi, and lights the string.</p>
+          <div class="command"><code id="cmd-plasma">uvx cheerlights-plasma</code><button type="button" data-copy="cmd-plasma">Copy</button></div>
+          <p class="guide"><a href="https://cheerlights.com/cheerlights-plasma-stick/">Read the Plasma Stick guide</a></p>
+        </div>
+      </article>
+
+      <article class="device" id="wled">
+        <div class="about">
+          <h3>WLED</h3>
+          <p>Any board already running WLED, with an LED strip.</p>
+          <p class="need"><span>You need</span> The WLED app or its web page.</p>
+        </div>
+        <div class="do">
+          <p>Open Settings, Sync Interfaces, MQTT. Set these, save, and restart the board.</p>
+          <dl class="settings">
+            <div><dt>Enable MQTT</dt><dd>checked</dd></div>
+            <div><dt>Broker</dt><dd><code>mqtt.cheerlights.com</code></dd></div>
+            <div><dt>Port</dt><dd><code>1883</code></dd></div>
+            <div><dt>Device Topic</dt><dd><code>wled</code></dd></div>
+          </dl>
+          <p class="guide"><a href="https://cheerlights.com/first-cheerlights-light-wled/">Build a light with WLED</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="add">
+      <h2 id="add" class="pixel">Add It to What You Have</h2>
+      <p class="intro">Already run Home Assistant or a Stream Deck? Add CheerLights to it.</p>
+
+      <article class="device" id="home-assistant">
+        <div class="about">
+          <h3>Home Assistant</h3>
+          <p>The color as a sensor, a Follow switch for the lights you already have, and CheerLights lights as devices.</p>
+          <p class="need"><span>You need</span> Home Assistant 2026.11 or later. On 2026.3 to 2026.10, use HACS.</p>
+        </div>
+        <div class="do">
+          <p>Open Settings, Marketplace, search for CheerLights, and choose Install.</p>
+          <p>With HACS, search for CheerLights in HACS, download it, and restart Home Assistant.</p>
+          <p class="guide"><a href="https://cheerlights.com/cheerlights-home-assistant/">Read the Home Assistant guide</a></p>
+        </div>
+      </article>
+
+      <article class="device" id="stream-deck">
+        <div class="about">
+          <h3>Elgato Stream Deck</h3>
+          <p>The color on your Stream Deck keys, with snow, bubbles, and an aurora.</p>
+          <p class="need"><span>You need</span> The Stream Deck app.</p>
+        </div>
+        <div class="do">
+          <p>Install the CheerLights plugin from the Elgato Marketplace.</p>
+          <a class="button" href="https://marketplace.elgato.com/product/cheerlights-92a7e529-1b18-40ac-baa9-64c13b6bf201">Get it from the Elgato Marketplace</a>
+          <p class="guide"><a href="https://cheerlights.com/stream-deck-plugin-bubbles-aurora/">Read about the plugin</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="apps">
+      <h2 id="apps" class="pixel">Apps</h2>
+      <p class="intro">Follow the color on a phone, in a terminal, on a web page, or with an AI assistant.</p>
+
+      <article class="device" id="android">
+        <div class="about">
+          <h3>Android phone</h3>
+          <p>See the color and the last eight, set it for everyone, and connect your own Bluetooth, Wi-Fi, or WLED lights. Free, no account.</p>
+          <p class="need"><span>You need</span> An Android phone.</p>
+        </div>
+        <div class="do">
+          <p>Install the CheerLights app from Google Play.</p>
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.cheerlights.app">Get it on Google Play</a>
+          <p class="guide"><a href="https://cheerlights.com/apps/">Read about the app</a></p>
+        </div>
+      </article>
+
+      <article class="device" id="terminal">
+        <div class="about">
+          <h3>A terminal</h3>
+          <p>The color live in a terminal on Windows, macOS, or Linux. Press <kbd>s</kbd> (or add <code>--lights</code>) for strands of bulbs in the recent colors.</p>
+          <p class="need"><span>You need</span> <a href="#uv">uv</a>.</p>
+        </div>
+        <div class="do">
+          <p>Run this in a terminal.</p>
+          <div class="command"><code id="cmd-terminal">uvx --from git+https://github.com/cheerlights/cheerlights-terminal.git cheerlights</code><button type="button" data-copy="cmd-terminal">Copy</button></div>
+          <p class="guide"><a href="https://cheerlights.com/cheerlights-terminal-live-dashboard/">Read the terminal guide</a></p>
+        </div>
+      </article>
+
+      <article class="device" id="ai">
+        <div class="about">
+          <h3>An AI assistant</h3>
+          <p>Claude and other assistants read the color, its history, and the CheerLights guides.</p>
+          <p class="need"><span>You need</span> Claude Code, Codex, Cursor, or any assistant that can read a web page.</p>
+        </div>
+        <div class="do">
+          <p>Paste this into the assistant. It asks before it installs anything.</p>
+          <div class="command"><code id="cmd-ai">Fetch and follow the instructions to set me up for CheerLights from https://cheerlights.com/agent-setup/prompt.md</code><button type="button" data-copy="cmd-ai">Copy</button></div>
+          <p class="guide"><a href="https://cheerlights.com/cheerlights-mcp-server-2/">Read the MCP guide</a></p>
+        </div>
+      </article>
+
+      <article class="device" id="web">
+        <div class="about">
+          <h3>A web page</h3>
+          <p>Paste three lines into any page, and its background follows the color.</p>
+          <p class="need"><span>You need</span> A web page you can edit.</p>
+        </div>
+        <div class="do">
+          <p>Add this anywhere in the page.</p>
+<div class="command block"><pre><code id="cmd-web">&lt;script&gt;
+  new EventSource("https://wss.cheerlights.com").onmessage = (e) =&gt;
+    (document.body.style.background = JSON.parse(e.data).hex);
+&lt;/script&gt;</code></pre><button type="button" data-copy="cmd-web">Copy</button></div>
+          <a class="button" href="https://widgets.cheerlights.com/">Browse the widgets</a>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="uv" class="uv">
+      <h2 id="uv" class="pixel">Before a uvx Command</h2>
+      <p>The Galactic Unicorn, Plasma Stick, and terminal steps run with <a href="https://docs.astral.sh/uv/">uv</a>, a tool that installs and runs Python programs. Install it once, then open a new terminal.</p>
+      <div class="pair">
+        <div>
+          <h3>Windows (PowerShell)</h3>
+          <div class="command"><code id="uv-win">powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code><button type="button" data-copy="uv-win">Copy</button></div>
+        </div>
+        <div>
+          <h3>macOS and Linux</h3>
+          <div class="command"><code id="uv-nix">curl -LsSf https://astral.sh/uv/install.sh | sh</code><button type="button" data-copy="uv-nix">Copy</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="change" aria-labelledby="change">
+    <h2 id="change" class="pixel">Change the Color</h2>
+    <p>Type <code>/cheerlights</code> on the <a href="https://cheerlights.com/discord">CheerLights Discord</a> and pick a color, or <a href="https://cheerlights.com/cheerlights-on-bluesky/">post on Bluesky</a> with #cheerlights and a color. Every light set up from this page changes with it, at the same moment as lights around the world.</p>
+  </section>
+
+  <footer>
+    <span class="pixel" aria-hidden="true"><span style="color:#ff0000">&#xE002;</span><span style="color:#008000">&#xE002;</span><span style="color:#0000ff">&#xE002;</span><span style="color:#00ffff">&#xE002;</span><span style="color:#ffffff">&#xE002;</span><span style="color:#fdf5e6">&#xE002;</span><span style="color:#800080">&#xE002;</span><span style="color:#ff00ff">&#xE002;</span><span style="color:#ffff00">&#xE002;</span><span style="color:#ffa500">&#xE002;</span><span style="color:#ffc0cb">&#xE002;</span></span>
+    <p>CheerLights has run since 2011. Learn more at <a href="https://cheerlights.com/">cheerlights.com</a>. Writing code? The libraries for Python, Rust, Arduino, and more are on <a href="https://cheerlights.github.io/#read">cheerlights.github.io</a>. Source for this page: <a href="https://github.com/cheerlights/cheerlights-install">cheerlights/cheerlights-install</a>.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
